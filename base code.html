@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #5a67d8;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .game-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            background-color: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .player-turn {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #4a5568;
+        }
+
+        .player-turn span {
+            color: #5a67d8;
+        }
+
+        .reset-btn {
+            background-color: #5a67d8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .reset-btn:hover {
+            background-color: #4c51bf;
+        }
+
+        .game-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-gap: 10px;
+            margin: 20px 0;
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            background-color: #edf2f7;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .cell:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        .cell.x {
+            color: #e53e3e;
+        }
+
+        .cell.o {
+            color: #3182ce;
+        }
+
+        .winning-cell {
+            background-color: #c6f6d5;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+            background-color: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .score {
+            text-align: center;
+        }
+
+        .score h3 {
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        .score-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .score-x {
+            color: #e53e3e;
+        }
+
+        .score-o {
+            color: #3182ce;
+        }
+
+        .score-ties {
+            color: #718096;
+        }
+
+        .game-status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.2rem;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-win {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+
+        .status-draw {
+            background-color: #fed7d7;
+            color: #742a2a;
+        }
+
+        .instructions {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #f7fafc;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: #4a5568;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .cell {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tic-Tac-Toe</h1>
+        <p class="subtitle">The classic game of X's and O's</p>
+        
+        <div class="game-info">
+            <div class="player-turn">Current Player: <span id="current-player">X</span></div>
+            <button class="reset-btn" id="reset-btn">New Game</button>
+        </div>
+        
+        <div class="game-board" id="game-board">
+            <div class="cell" data-cell-index="0"></div>
+            <div class="cell" data-cell-index="1"></div>
+            <div class="cell" data-cell-index="2"></div>
+            <div class="cell" data-cell-index="3"></div>
+            <div class="cell" data-cell-index="4"></div>
+            <div class="cell" data-cell-index="5"></div>
+            <div class="cell" data-cell-index="6"></div>
+            <div class="cell" data-cell-index="7"></div>
+            <div class="cell" data-cell-index="8"></div>
+        </div>
+        
+        <div class="game-status" id="game-status"></div>
+        
+        <div class="score-board">
+            <div class="score">
+                <h3>Player X</h3>
+                <div class="score-value score-x" id="score-x">0</div>
+            </div>
+            <div class="score">
+                <h3>Ties</h3>
+                <div class="score-value score-ties" id="score-ties">0</div>
+            </div>
+            <div class="score">
+                <h3>Player O</h3>
+                <div class="score-value score-o" id="score-o">0</div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <p><strong>How to play:</strong> Players take turns placing X's and O's in the grid. The first player to get 3 in a row (horizontally, vertically, or diagonally) wins!</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Game state variables
+            let currentPlayer = 'X';
+            let gameBoard = ['', '', '', '', '', '', '', '', ''];
+            let gameActive = true;
+            let scores = {
+                x: 0,
+                o: 0,
+                ties: 0
+            };
+
+            // DOM elements
+            const cells = document.querySelectorAll('.cell');
+            const currentPlayerElement = document.getElementById('current-player');
+            const gameStatusElement = document.getElementById('game-status');
+            const resetButton = document.getElementById('reset-btn');
+            const scoreXElement = document.getElementById('score-x');
+            const scoreOElement = document.getElementById('score-o');
+            const scoreTiesElement = document.getElementById('score-ties');
+
+            // Winning combinations
+            const winningConditions = [
+                [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
+                [0, 3, 6], [1, 4, 7], [2, 5, 8], // Columns
+                [0, 4, 8], [2, 4, 6]             // Diagonals
+            ];
+
+            // Initialize the game
+            function initGame() {
+                cells.forEach(cell => {
+                    cell.textContent = '';
+                    cell.classList.remove('x', 'o', 'winning-cell');
+                    cell.addEventListener('click', handleCellClick);
+                });
+                
+                updateGameStatus('');
+                currentPlayerElement.textContent = currentPlayer;
+                gameActive = true;
+            }
+
+            // Handle cell click
+            function handleCellClick(e) {
+                const clickedCell = e.target;
+                const cellIndex = parseInt(clickedCell.getAttribute('data-cell-index'));
+                
+                // Check if cell is already occupied or game is not active
+                if (gameBoard[cellIndex] !== '' || !gameActive) {
+                    return;
+                }
+                
+                // Update game board and UI
+                gameBoard[cellIndex] = currentPlayer;
+                clickedCell.textContent = currentPlayer;
+                clickedCell.classList.add(currentPlayer.toLowerCase());
+                
+                // Check for win or draw
+                if (checkWin()) {
+                    endGame(false);
+                } else if (checkDraw()) {
+                    endGame(true);
+                } else {
+                    // Switch player
+                    currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+                    currentPlayerElement.textContent = currentPlayer;
+                }
+            }
+
+            // Check for win
+            function checkWin() {
+                for (let condition of winningConditions) {
+                    const [a, b, c] = condition;
+                    if (gameBoard[a] && gameBoard[a] === gameBoard[b] && gameBoard[a] === gameBoard[c]) {
+                        // Highlight winning cells
+                        cells[a].classList.add('winning-cell');
+                        cells[b].classList.add('winning-cell');
+                        cells[c].classList.add('winning-cell');
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            // Check for draw
+            function checkDraw() {
+                return !gameBoard.includes('');
+            }
+
+            // End the game
+            function endGame(isDraw) {
+                gameActive = false;
+                
+                if (isDraw) {
+                    updateGameStatus("It's a draw!");
+                    scores.ties++;
+                    scoreTiesElement.textContent = scores.ties;
+                } else {
+                    updateGameStatus(`Player ${currentPlayer} wins!`, true);
+                    
+                    if (currentPlayer === 'X') {
+                        scores.x++;
+                        scoreXElement.textContent = scores.x;
+                    } else {
+                        scores.o++;
+                        scoreOElement.textContent = scores.o;
+                    }
+                }
+            }
+
+            // Update game status message
+            function updateGameStatus(message, isWin = false) {
+                gameStatusElement.textContent = message;
+                gameStatusElement.className = 'game-status';
+                
+                if (message) {
+                    gameStatusElement.classList.add(isWin ? 'status-win' : 'status-draw');
+                }
+            }
+
+            // Reset the game
+            function resetGame() {
+                gameBoard = ['', '', '', '', '', '', '', '', ''];
+                currentPlayer = 'X';
+                initGame();
+            }
+
+            // Event listeners
+            resetButton.addEventListener('click', resetGame);
+            
+            // Initialize the game
+            initGame();
+        });
+    </script>
+</body>
+</html>
